@@ -32,9 +32,6 @@ usernamecolor="green"
 currentpathcolor="cyan"
 gitbranchcolor="black"
 shellcolor="white"
-rubycolor="red"
-gcccolor="blue"
-python3color="yellow"
 arrow="\ue0b0"
 
 
@@ -73,18 +70,6 @@ git-branch-view() {
 
 shell-view() {
   echo "%K{${shellcolor}}%F{black}$(echo $SHELL | rev | cut -f 1 -d "/" | rev)%f%k"
-}
-
-ruby-version-view() {
-  echo "%K{${rubycolor}}%F{black}  Ruby $(rbenv version | cut -f 1 -d ' ')%f%k"
-}
-
-gcc-version-view() {
-  echo "%K{${gcccolor}}%F{white}  gcc $(gcc -dumpversion)%f%k"
-}
-
-python3-version-view() {
-  echo "%K{${python3color}}%F{black}  python3 $(python3 -V | cut -f 2 -d " ")%f%k"
 }
 
 # エンターキー押すたびに顔文字を変化
