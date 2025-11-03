@@ -13,7 +13,9 @@ source ~/.zsh.d/startlogo.zsh
 
 # エイリアスを設定する
 source ~/.zsh.d/alias.zsh
-source ~/.zsh.d/option.zsh
-source ~/.zsh.d/plugins.zsh
 
+# zshのオプションを設定する
+source ~/.zsh.d/option.zsh
+
+# プロンプトをいい感じに表情する
 source ~/.zsh.d/leftprompt.zsh

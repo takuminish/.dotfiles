@@ -41,7 +41,7 @@ left-prompt-top() {
 }
 
 left-prompt-middle() {
-  echo "$(shell-view)%F{${shellcolor}}%K{${rubycolor}}${arrow}%f$(ruby-version-view)%k%F{${rubycolor}}%K{${gcccolor}}${arrow}%f$(gcc-version-view)%k%F{${gcccolor}}%K{${python3color}}${arrow}%f$(python3-version-view)%k%F{${python3color}}${arrow}"
+  echo "$(shell-view)%F{${shellcolor}}%K${arrow}"
 }
 
 left-prompt-bottom() {
