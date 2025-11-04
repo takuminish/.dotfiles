@@ -14,6 +14,13 @@ alias ls="eza -GF"          # 基本の一覧表示
 
 # ディレクトリ移動
 alias ..='cd ..'            # 親ディレクトリに移動
+alias ...='cd ../..'        # 2階層上に移動
+alias ....='cd ../../..'    # 3階層上に移動
+alias ~='cd ~'              # ホームディレクトリに移動
+alias -- -='cd -'           # 前のディレクトリに戻る
+
+# ディレクトリ作成・移動
+alias mkcd='mkdir -p'       # ディレクトリを作成（親ディレクトリも含む）
 
 # ======================================
 # アプリケーション
@@ -28,4 +35,43 @@ alias emacs='emacs -nw'     # Emacs をターミナルモードで起動
 
 # GNU ls（Homebrew版）
 alias gls="gls --color"     # GNU ls に色付きで表示
+
+# ======================================
+# Git操作
+# ======================================
+
+alias g='git'               # git コマンドの短縮
+alias gs='git status'       # Git ステータス確認
+alias ga='git add'          # ファイルをステージング
+alias gaa='git add -A'      # すべてのファイルをステージング
+alias gc='git commit'       # コミット
+alias gcm='git commit -m'   # メッセージ付きコミット
+alias gp='git push'         # プッシュ
+alias gl='git pull'         # プル
+alias gd='git diff'         # 差分表示
+alias gb='git branch'       # ブランチ一覧
+alias gco='git checkout'    # ブランチ切り替え
+alias glog='git log --oneline --graph --decorate' # ログ表示
+
+# ======================================
+# 安全性・確認
+# ======================================
+
+alias rm='rm -i'            # 削除時に確認
+alias cp='cp -i'            # コピー時に上書き確認
+alias mv='mv -i'            # 移動時に上書き確認
+
+# ======================================
+# ネットワーク・システム
+# ======================================
+
+alias ping='ping -c 5'      # ping を5回で制限
+alias ports='netstat -tuln' # 開いているポート確認
+alias myip='curl ifconfig.me' # 外部IPアドレス確認
+
+# ======================================
+# 開発・便利ツール
+# ======================================
+
+alias reload='source ~/.zshrc' # zsh設定の再読み込み
 
