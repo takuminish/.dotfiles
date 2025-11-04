@@ -1,38 +1,39 @@
+# ======================================
+# ZSH LEFT PROMPT CONFIGURATION
+# ======================================
+
+# Git VCS情報の設定
 autoload -Uz vcs_info
 setopt prompt_subst
+
+# Git情報のスタイル設定
 zstyle ':vcs_info:git:*' check-for-changes true
-zstyle ':vcs_info:git:*' stagedstr "%F{yellow}"
-zstyle ':vcs_info:git:*' unstagedstr "%F{red}"
+zstyle ':vcs_info:git:*' stagedstr "%F{yellow}"       # ステージング済み変更
+zstyle ':vcs_info:git:*' unstagedstr "%F{red}"        # 未ステージング変更
 zstyle ':vcs_info:*' formats "%F{green}%c%u \ue0a0[%b-branch]%f"
 zstyle ':vcs_info:*' actionformats '[%b|%a]'
 
-# 表示する顔文字を設定(Aqours)
-FACE=("从/*^ヮ^§从 <"
-      "ﾒｲ*,> _ <,ﾘ < "
-      "∫∫( c||^ヮ^|| <"
-      "|c||^.- ^|| <"
-      "(*> ᴗ •*)ゞ <"
-      "¶cﾘ˘ヮ˚) < "
-      "ﾉcﾉ,,･o･,,ﾉﾚ <"
-      "ﾉξｿ>ω<ﾊ6 <"
-      "⌒°( ^ω^)°⌒ <"
-     )
-#FACE=("从/*^ヮ^§从 < きせきだよ〜"
-#      "ﾒｲ*,> _ <,ﾘ < はずかしいよぉ///"
-#      "∫∫( c||^ヮ^|| ハグしよ?"
- #     "|c||^.- ^|| < かわいいでちゅね〜"
- #     "(*> ᴗ •*)ゞ < ヨーソロー!"
- #     "¶cﾘ˘ヮ˚) <ヨハネよ!"
- #     "ﾉcﾉ,,･o･,,ﾉﾚ < みらいずらぁ〜"
- #     "ﾉξｿ>ω<ﾊ6 < シャイニー☆"
- #     "⌒°( ^ω^)°⌒ < がんばルビィ"
- #    )
+# ======================================
+# 顔文字設定 (Aqours風)
+# ======================================
+FACE=(
+    "从/*^ヮ^§从 <"      # 高海千歌
+    "ﾒｲ*,> _ <,ﾘ < "     # 桜内梨子
+    "∫∫( c||^ヮ^|| <"    # 松浦果南
+    "|c||^.- ^|| <"      # 黒澤ダイヤ
+    "(*> ᴗ •*)ゞ <"     # 渡辺曜
+    "¶cﾘ˘ヮ˚) < "       # 津島善子
+    "ﾉcﾉ,,･o･,,ﾉﾚ <"    # 国木田花丸
+    "ﾉξｿ>ω<ﾊ6 <"       # 小原鞠莉
+    "⌒°( ^ω^)°⌒ <"     # 黒澤ルビィ
+)
 
-FACE_COLOR=("03" "207" "156" "124" "19" "07" "214" "93" "05")
-# カレントディレクトリと顔文字を表示
-
+# ランダム値の初期化
 RANDOM="$(echo $(( $(od -vAn -N4 -tu4 < /dev/random))))"
 
+# ======================================
+# プロンプト全体の構成
+# ======================================
 PROMPT='$(left-prompt-top)
 $(left-prompt-middle)
 $(left-prompt-bottom ${RANDOM})'
@@ -42,9 +43,6 @@ usernamecolor="green"
 currentpathcolor="cyan"
 gitbranchcolor="black"
 shellcolor="white"
-rubycolor="red"
-gcccolor="blue"
-python3color="yellow"
 arrow="\ue0b0"
 
 
@@ -54,67 +52,83 @@ left-prompt-top() {
 }
 
 left-prompt-middle() {
-  echo "$(shell-view)%F{${shellcolor}}%K{${rubycolor}}${arrow}%f$(ruby-version-view)%k%F{${rubycolor}}%K{${gcccolor}}${arrow}%f$(gcc-version-view)%k%F{${gcccolor}}%K{${python3color}}${arrow}%f$(python3-version-view)%k%F{${python3color}}${arrow}"
+  echo "$(shell-view)%F{${shellcolor}}%K${arrow}"
 }
 
 left-prompt-bottom() {
   echo "%(?.%B%F{green}.%B%F{blue})%(?!$FACE[$1 % ${#FACE[@]} + 1] !|c||^.- ^|| < ぶっぶーですわ )%f%b"
 }
 
+# ======================================
+# プロンプト要素表示関数
+# ======================================
+
+# IPアドレス表示 (ローカルホスト以外の最初のIPを取得)
 ip-view() {
-    echo "%K{${ipcolor}}%F{white}$(ifconfig | grep -w "inet" | grep -v "127.0.0.1" | cut -f 2 -d ' ')%f%k"
+    local ip_address
+    ip_address=$(ifconfig | grep -w "inet" | grep -v "127.0.0.1" | head -1 | awk '{print $2}')
+    echo "%K{${ipcolor}}%F{white}${ip_address}%f%k"
 }
 
+# ユーザー名表示
 username-view() {
-  echo "%K{${usernamecolor}}%F{black}  [%n] %f%k"
+    echo "%K{${usernamecolor}}%F{black}  [%n] %f%k"
 }
 
+# カレントディレクトリパス表示
 current-path-view() {
-  echo "%K{${currentpathcolor}}%F{black}%d%f%k"
+    echo "%K{${currentpathcolor}}%F{black}%d%f%k"
 }
 
+# Gitブランチ情報表示
 git-branch-view() {
     if [[ -z ${vcs_info_msg_0_} ]]; then
-	echo '%F{white} \ue0a0 [no-branch]%f'
+        # Gitリポジトリでない場合
+        echo '%F{white} \ue0a0 [no-branch]%f'
     else
+        # Gitブランチ情報がある場合
         echo " ${vcs_info_msg_0_}"
     fi
 }
 
+# 現在のシェル名表示
 shell-view() {
-  echo "%K{${shellcolor}}%F{black}$(echo $SHELL | rev | cut -f 1 -d "/" | rev)%f%k"
+    local shell_name
+    shell_name=$(basename "$SHELL")
+    echo "%K{${shellcolor}}%F{black}${shell_name}%f%k"
 }
 
-ruby-version-view() {
-  echo "%K{${rubycolor}}%F{black}  Ruby $(rbenv version | cut -f 1 -d ' ')%f%k"
-}
+# ======================================
+# インタラクティブ機能
+# ======================================
 
-gcc-version-view() {
-  echo "%K{${gcccolor}}%F{white}  gcc $(gcc -dumpversion)%f%k"
-}
-
-python3-version-view() {
-  echo "%K{${python3color}}%F{black}  python3 $(python3 -V | cut -f 2 -d " ")%f%k"
-}
-
-# エンターキー押すたびに顔文字を変化
-alls() {
-  zle accept-line
-  if [[ -z "$BUFFER" ]]; then
-      echo ""
-      RANDOM="$(echo $(( $(od -vAn -N4 -tu4 < /dev/random) )))"
-      PROMPT='$(left-prompt-top)
+# エンターキー押すたびに顔文字をランダムに変化させる関数
+change-face-on-enter() {
+    zle accept-line
+    # バッファが空の場合（空エンターの場合）
+    if [[ -z "$BUFFER" ]]; then
+        echo ""
+        # 新しいランダム値を生成
+        RANDOM="$(echo $(( $(od -vAn -N4 -tu4 < /dev/random) )))"
+        # プロンプトを更新
+        PROMPT='$(left-prompt-top)
 $(left-prompt-middle)
 $(left-prompt-bottom ${RANDOM})'
- #     PROMPT='$(left-prompt-top)
-#$(left-prompt-middle)
-#%(?.%B%F{green}.%B%F{blue})%(?!$FACE[$RANDOM % ${#FACE[@]} + 1] !|c||^.- ^|| < ぶっぶーですわ )%f%b'
-  fi
+    fi
 }
 
-precmd () { vcs_info }
+# ======================================
+# フック関数とキーバインド設定
+# ======================================
 
+# プロンプト表示前にGit情報を更新
+precmd() {
+    vcs_info
+}
 
+# ウィジェットとして関数を登録
+zle -N change-face-on-enter
 
-
+# エンターキーにchange-face-on-enter関数をバインド
+bindkey '^M' change-face-on-enter
 

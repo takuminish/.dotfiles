@@ -8,9 +8,14 @@
 autoload -Uz colors
 colors
 
-source ~/.zsh.d/alias.zsh
-source ~/.zsh.d/option.zsh
-source ~/.zsh.d/plugins.zsh
+# 起動時にロゴを表示する
 source ~/.zsh.d/startlogo.zsh
-source ~/.zsh.d/developenv.zsh
+
+# エイリアスを設定する
+source ~/.zsh.d/alias.zsh
+
+# zshのオプションを設定する
+source ~/.zsh.d/option.zsh
+
+# プロンプトをいい感じに表情する
 source ~/.zsh.d/leftprompt.zsh
